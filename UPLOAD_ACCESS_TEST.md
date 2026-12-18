@@ -1,0 +1,1 @@
+Temporary GitHub write-access verification. This file can be removed after the project upload.
