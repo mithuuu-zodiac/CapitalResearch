@@ -9,10 +9,10 @@ __pycache__/
 .streamlit/secrets.toml
 .DS_Store
 *.log
-# Runtime data, exports and caches (keep sample/source data under explicit review)
 data/analytics_history.db
 data/*.db
 data/.yf_cache/
 *.pkl
 outputs/
 reports/generated/
+node_modules/
