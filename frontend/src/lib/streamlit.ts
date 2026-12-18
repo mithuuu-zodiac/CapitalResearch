@@ -30,11 +30,42 @@ export function sendAction(action: string, payload?: unknown): void {
   });
 }
 
+function getDocumentHeight(): number {
+  const root = document.documentElement;
+  const body = document.body;
+  const appRoot = document.getElementById("root");
+  return Math.ceil(
+    Math.max(
+      root?.scrollHeight ?? 0,
+      root?.offsetHeight ?? 0,
+      body?.scrollHeight ?? 0,
+      body?.offsetHeight ?? 0,
+      appRoot?.scrollHeight ?? 0,
+      appRoot?.offsetHeight ?? 0
+    )
+  );
+}
+
 export function useStreamlitPayload(): { payload: AppPayload | null; isBusy: boolean; clearBusy: () => void; markBusy: () => void } {
   const [payload, setPayload] = useState<AppPayload | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
   useEffect(() => {
+    let frameId = 0;
+    let lastHeight = 0;
+
+    const reportHeight = () => {
+      // Coalesce multiple layout changes into one message per animation frame.
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        const height = Math.max(320, getDocumentHeight());
+        if (Math.abs(height - lastHeight) > 1) {
+          lastHeight = height;
+          postToStreamlit("streamlit:setFrameHeight", { height });
+        }
+      });
+    };
+
     const onMessage = (event: MessageEvent<StreamlitRenderEvent>) => {
       if (!event.data || event.data.type !== "streamlit:render") return;
       if (event.data.args?.payload) {
@@ -44,17 +75,44 @@ export function useStreamlitPayload(): { payload: AppPayload | null; isBusy: boo
     };
 
     window.addEventListener("message", onMessage);
+    window.addEventListener("resize", reportHeight);
     postToStreamlit("streamlit:componentReady", { apiVersion: 1 });
-    postToStreamlit("streamlit:setFrameHeight", { height: window.innerHeight || 900 });
 
-    const onResize = () => {
-      postToStreamlit("streamlit:setFrameHeight", { height: window.innerHeight || 900 });
-    };
-    window.addEventListener("resize", onResize);
+    // Observe both the app root and document: charts, tabs, fonts and async content
+    // can all change the component height without a browser-window resize.
+    const appRoot = document.getElementById("root");
+    const observed = [document.documentElement, document.body, appRoot].filter(
+      (node): node is HTMLElement => node !== null
+    );
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(reportHeight)
+      : null;
+    observed.forEach((node) => resizeObserver?.observe(node));
+
+    // MutationObserver covers DOM updates that do not change an observed box immediately.
+    const mutationObserver = typeof MutationObserver !== "undefined"
+      ? new MutationObserver(reportHeight)
+      : null;
+    if (appRoot) {
+      mutationObserver?.observe(appRoot, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+      });
+    }
+
+    // Fonts and Plotly can finish layout after the first React paint.
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(reportHeight);
+    }
+    reportHeight();
 
     return () => {
+      cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
       window.removeEventListener("message", onMessage);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", reportHeight);
     };
   }, []);
 

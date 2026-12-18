@@ -14,8 +14,12 @@ body,
   height: auto;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
-  overflow-y: auto !important;
+  /* Keep the iframe document itself non-scrollable so wheel/trackpad
+     gestures bubble to Streamlit's parent page in both directions.
+     overflow-x:hidden would force overflow-y:visible to compute to auto. */
+  overflow-x: clip;
+  overflow-y: visible;
+  overscroll-behavior-y: auto;
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);

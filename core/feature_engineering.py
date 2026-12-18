@@ -13,9 +13,11 @@ def compute_returns(prices: pd.DataFrame | pd.Series, log: bool = False) -> pd.D
 
 
 def compute_drawdowns(returns: pd.DataFrame | pd.Series) -> tuple[pd.DataFrame | pd.Series, pd.Series | float]:
-    """Compute cumulative wealth drawdown series and maximum drawdown."""
+    """Compute drawdowns against a starting wealth index of 1.0 and maximum drawdown."""
     wealth = (1.0 + returns).cumprod()
-    peak = wealth.cummax()
+    # Include initial capital as a peak. Without this anchor, an immediate first-period
+    # loss would be incorrectly reported as zero drawdown.
+    peak = wealth.cummax().clip(lower=1.0)
     dd = wealth / peak - 1.0
     if isinstance(dd, pd.DataFrame):
         return dd, dd.min()
@@ -38,11 +40,19 @@ def compute_rolling_metrics(
 
 def compute_wilder_rsi(close: pd.Series, period: int = 14) -> pd.Series:
     """Compute Wilder's RSI using causal exponential smoothing."""
+    if period < 1:
+        raise ValueError("RSI period must be a positive integer.")
+
     delta = close.diff()
     gain = delta.clip(lower=0.0).ewm(alpha=1.0 / period, adjust=False).mean()
     loss = (-delta.clip(upper=0.0)).ewm(alpha=1.0 / period, adjust=False).mean()
     rs = gain / loss.replace(0.0, np.nan)
     rsi = 100.0 - (100.0 / (1.0 + rs))
+
+    # Handle degenerate windows explicitly: no losses means RSI=100, no gains
+    # means RSI=0, and a completely flat series remains neutral at RSI=50.
+    rsi = rsi.mask((loss == 0.0) & (gain > 0.0), 100.0)
+    rsi = rsi.mask((gain == 0.0) & (loss > 0.0), 0.0)
     return rsi.fillna(50.0)
 
 
