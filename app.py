@@ -35,7 +35,9 @@ def _inject_host_chrome() -> None:
           html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
             margin: 0 !important;
             padding: 0 !important;
-            overflow: hidden !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            min-height: 100% !important;
             background: #14171D !important;
           }
           [data-testid="stSidebar"],
@@ -57,13 +59,12 @@ def _inject_host_chrome() -> None:
             width: 100% !important;
           }
           iframe[title*="banking_terminal"] {
-            position: fixed !important;
-            inset: 0 !important;
+            position: relative !important;
+            display: block !important;
             width: 100% !important;
             min-width: 100% !important;
-            height: 100dvh !important;
             border: none !important;
-            z-index: 999 !important;
+            z-index: 1 !important;
           }
         </style>
         """
