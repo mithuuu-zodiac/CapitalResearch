@@ -80,8 +80,9 @@ export function useStreamlitPayload(): { payload: AppPayload | null; isBusy: boo
 
     // Observe both the app root and document: charts, tabs, fonts and async content
     // can all change the component height without a browser-window resize.
-    const observed = [document.documentElement, document.body, document.getElementById("root")].filter(
-      (node): node is Element => node instanceof Element
+    const appRoot = document.getElementById("root");
+    const observed = [document.documentElement, document.body, appRoot].filter(
+      (node): node is HTMLElement => node !== null
     );
     const resizeObserver = typeof ResizeObserver !== "undefined"
       ? new ResizeObserver(reportHeight)
@@ -92,8 +93,8 @@ export function useStreamlitPayload(): { payload: AppPayload | null; isBusy: boo
     const mutationObserver = typeof MutationObserver !== "undefined"
       ? new MutationObserver(reportHeight)
       : null;
-    if (document.getElementById("root")) {
-      mutationObserver?.observe(document.getElementById("root")!, {
+    if (appRoot) {
+      mutationObserver?.observe(appRoot, {
         childList: true,
         subtree: true,
         attributes: true,
