@@ -8,10 +8,14 @@
 }
 
 html,
-body {
+body,
+#root {
+  min-height: 100%;
+  height: auto;
   margin: 0;
   padding: 0;
-  overflow-x: clip;
+  overflow-x: hidden;
+  overflow-y: auto !important;
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -58,6 +62,8 @@ p {
 /* App Shell */
 .app-shell {
   min-height: 100dvh;
+  height: auto;
+  overflow: visible;
   background-color: var(--color-paper);
   color: var(--color-ink);
   padding-bottom: var(--space-xl);
