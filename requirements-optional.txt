@@ -1,0 +1,2 @@
+# Optional volatility extension only
+arch>=7.0
