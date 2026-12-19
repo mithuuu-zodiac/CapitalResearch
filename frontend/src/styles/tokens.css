@@ -177,3 +177,9 @@
   --color-bad: #e19a90;
   --color-bad-soft: #3d2927;
 }
+
+
+/* CapitalResearch premium editorial identity */
+:root { --font-display: "DM Serif Display", Georgia, serif; --font-body: "Inter", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace; }
+[data-theme="light"] { --color-paper:#f5f4ef; --color-paper-2:#fffefa; --color-paper-3:#eeede6; --color-ink:#17271f; --color-ink-2:#3e5147; --color-muted:#778279; --color-rule:#dedfd6; --color-rule-2:#c8cec3; --color-accent:#a47a42; --color-accent-ink:#fffefa; --color-accent-soft:#f1e9dc; --color-cool:#244b39; --color-cool-soft:#e7eee8; --color-ok:#28734f; --color-bad:#a33e3a; }
+[data-theme="dark"] { --color-paper:#101b17; --color-paper-2:#17251f; --color-paper-3:#203229; --color-ink:#edf1e9; --color-ink-2:#c4d0c6; --color-muted:#91a196; --color-rule:#2b3d33; --color-rule-2:#43594b; --color-accent:#c7a574; --color-accent-ink:#17251f; --color-accent-soft:#3a3327; --color-cool:#91b99f; --color-cool-soft:#22382c; --color-ok:#72c5a0; --color-bad:#e18b86; }
