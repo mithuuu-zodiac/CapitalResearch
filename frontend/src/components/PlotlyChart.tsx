@@ -1,6 +1,11 @@
 import { useEffect, useRef } from "react";
-import Plotly from "plotly.js-dist-min";
 import type { Config, Data, Layout } from "plotly.js-dist-min";
+
+let plotlyPromise: Promise<typeof import("plotly.js-dist-min").default> | null = null;
+const loadPlotly = () => {
+  if (!plotlyPromise) plotlyPromise = import("plotly.js-dist-min").then((module) => module.default);
+  return plotlyPromise;
+};
 import type { ThemeMode } from "../types";
 
 export function getConsoleThemeColors(theme: ThemeMode) {
@@ -11,12 +16,12 @@ export function getConsoleThemeColors(theme: ThemeMode) {
       grid: "rgba(120, 113, 108, 0.14)",
       tooltipBg: "#FFFFFF",
       tooltipBorder: "#D6D3CD",
-      accent: "#B47118",
+      accent: "#9B7443",
       cool: "#2563EB",
       bench: "#475569",
       ok: "#15803D",
       bad: "#B91C1C",
-      series: ["#2563EB", "#B47118", "#15803D", "#B91C1C", "#7C3AED", "#0D9488", "#64748B", "#92400E"],
+      series: ["#245B45", "#A77B42", "#6F8F79", "#B65E4B", "#4D7182", "#8A795F", "#758A9B", "#9A9B68"],
     };
   }
   return {
@@ -61,6 +66,13 @@ export function PlotlyChart({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+
+    let cancelled = false;
+    let plotly: Awaited<ReturnType<typeof loadPlotly>> | null = null;
+
+    const render = async () => {
+      plotly = await loadPlotly();
+      if (cancelled || !containerRef.current) return;
 
     const baseXaxis = {
       title: xTitle ? { text: xTitle, standoff: 10, font: { family: "Plus Jakarta Sans, sans-serif", color: pal.ink, size: 12 } } : undefined,
@@ -122,26 +134,24 @@ export function PlotlyChart({
       modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
     };
 
-    Plotly.react(el, data, mergedLayout, config);
+    await plotly.react(el, data, mergedLayout, config);
+    };
+
+    void render();
 
     const observer = new ResizeObserver(() => {
       if (el.offsetWidth > 0) {
-        Plotly.Plots.resize(el);
+        if (plotly) plotly.Plots.resize(el);
       }
     });
     observer.observe(el);
 
     return () => {
+      cancelled = true;
       observer.disconnect();
+      if (plotly) plotly.purge(el);
     };
   }, [data, layout, theme, height, title, xTitle, yTitle, showLegend, pal.grid, pal.ink, pal.muted, pal.tooltipBg, pal.tooltipBorder]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    return () => {
-      if (el) Plotly.purge(el);
-    };
-  }, []);
 
   return <div ref={containerRef} className="chart-host" style={{ minHeight: height }} />;
 }
