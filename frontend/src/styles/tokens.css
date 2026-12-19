@@ -129,3 +129,51 @@
   --radius-pill: 5px;
   --radius-chip: 4px;
 }
+
+/* Premium editorial palette — warm paper, deep evergreen and quiet brass. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #f6f5f1;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #eeede7;
+  --color-ink: #1e2924;
+  --color-ink-2: #4f5b54;
+  --color-muted: #78827b;
+  --color-rule: #e0e2dc;
+  --color-rule-2: #c8cec6;
+  --color-accent: #9b7443;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #f2ece2;
+  --color-focus: #9b7443;
+  --color-cool: #426d61;
+  --color-cool-soft: #e8efeb;
+  --color-ok: #34765b;
+  --color-ok-soft: #e8f1eb;
+  --color-bad: #a44f48;
+  --color-bad-soft: #f6eae8;
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --radius-chip: 5px;
+  --shadow-card: 0 8px 24px rgba(26, 39, 31, 0.045);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #111a16;
+  --color-paper-2: #18241e;
+  --color-paper-3: #202e27;
+  --color-ink: #edf1ec;
+  --color-ink-2: #c3cdc5;
+  --color-muted: #91a096;
+  --color-rule: #2c3a32;
+  --color-rule-2: #405248;
+  --color-accent: #c7a16b;
+  --color-accent-ink: #1c211d;
+  --color-accent-soft: #352d21;
+  --color-focus: #c7a16b;
+  --color-cool: #83b4a5;
+  --color-cool-soft: #203a32;
+  --color-ok: #83c4a1;
+  --color-ok-soft: #20382d;
+  --color-bad: #e19a90;
+  --color-bad-soft: #3d2927;
+}
