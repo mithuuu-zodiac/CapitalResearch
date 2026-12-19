@@ -1072,3 +1072,32 @@ html, body, #root { background: var(--color-paper); }
 @media (max-width: 460px) {
   .kpi-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Editorial hero, institution identity and restrained motion */
+.editorial-hero{position:relative;isolation:isolate;min-height:270px;overflow:hidden;border:1px solid var(--color-rule);border-radius:14px;background:linear-gradient(100deg,var(--color-paper-2) 0%,color-mix(in srgb,var(--color-paper-2) 90%,transparent) 48%,transparent 100%),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85") center 43%/cover;margin:22px 0 14px;box-shadow:0 18px 48px rgba(22,39,31,.07);animation:heroReveal .75s cubic-bezier(.2,.8,.2,1) both}
+.editorial-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--color-paper-2) 0%,color-mix(in srgb,var(--color-paper-2) 88%,transparent) 54%,rgba(12,28,21,.1) 100%)}
+.editorial-hero-content{position:relative;z-index:1;padding:clamp(26px,4vw,52px);max-width:720px}
+.editorial-hero h2{font-family:var(--font-display);font-size:clamp(2.3rem,4.6vw,4.1rem);font-weight:400;line-height:.98;letter-spacing:-.045em;margin:16px 0;color:var(--color-ink)}
+.editorial-hero h2 em{color:var(--color-cool);font-weight:400}
+.editorial-hero p{max-width:510px;font-size:.96rem;line-height:1.7;color:var(--color-ink-2)}
+.eyebrow,.ribbon-label{font:600 .65rem var(--font-outlier);letter-spacing:.15em;color:var(--color-muted)}
+.eyebrow{display:flex;align-items:center;gap:9px}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 4px var(--color-accent-soft)}
+.hero-meta{display:flex;align-items:center;gap:12px;margin-top:22px;font:500 .62rem var(--font-outlier);letter-spacing:.06em;color:var(--color-muted)}
+.hero-meta i{width:3px;height:3px;border-radius:50%;background:var(--color-accent)}
+.hero-watermark{position:absolute;right:5%;bottom:-38px;font:400 clamp(8rem,18vw,15rem)/1 var(--font-display);letter-spacing:-.1em;color:rgba(255,255,255,.18);pointer-events:none}
+.hero-watermark span{color:var(--color-accent)}
+.institution-ribbon{display:flex;align-items:center;gap:22px;padding:14px 18px;margin-bottom:22px;border:1px solid var(--color-rule);border-radius:10px;background:var(--color-paper-2);overflow:hidden}
+.ribbon-label{white-space:nowrap}.ribbon-logos{display:flex;align-items:center;gap:clamp(12px,2vw,28px);overflow-x:auto;scrollbar-width:none}.ribbon-logos::-webkit-scrollbar{display:none}
+.ribbon-logo,.institution-cell{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.ribbon-logo{font-size:.74rem;font-weight:600;color:var(--color-ink-2)}
+.institution-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--color-paper-2);border:1px solid var(--color-rule);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.institution-mark--sm{width:25px;height:25px;border-radius:7px}.institution-mark img{width:72%;height:72%;object-fit:contain}.institution-monogram{display:grid;place-items:center;width:100%;height:100%;font-weight:800;font-size:.78rem;color:white;background:var(--mark-tone)}
+.institution-mark--sm .institution-monogram{font-size:.65rem}
+.brand-wordmark{font-family:var(--font-display);font-size:1.28rem!important;font-weight:400!important;letter-spacing:-.035em!important}.brand-wordmark-accent{color:var(--color-accent)}
+.nav-tab{transition:color .2s ease,background .2s ease,transform .2s ease}.nav-tab:hover{transform:translateY(-1px)}
+.kpi-card{animation:cardRise .55s cubic-bezier(.2,.8,.2,1) both}.kpi-card:nth-child(2){animation-delay:.05s}.kpi-card:nth-child(3){animation-delay:.1s}.kpi-card:nth-child(4){animation-delay:.15s}
+.panel{transition:border-color .22s ease,box-shadow .22s ease}.panel:hover{border-color:var(--color-rule-2)}
+@keyframes heroReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.editorial-hero{min-height:245px;background-position:62% center}.editorial-hero-content{padding:24px}.hero-meta{flex-wrap:wrap}.institution-ribbon{align-items:flex-start;flex-direction:column;gap:12px}.ribbon-logos{width:100%}}
+@media(prefers-reduced-motion:reduce){.editorial-hero,.kpi-card{animation:none}}
