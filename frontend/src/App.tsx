@@ -13,7 +13,7 @@ import { ReportsView } from "./views/ReportsView";
 export function App() {
   const { payload, isBusy, markBusy } = useStreamlitPayload();
   const [activePage, setActivePage] = useState<PageName>("Home");
-  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [theme, setTheme] = useState<ThemeMode>("light");
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
