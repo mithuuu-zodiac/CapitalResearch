@@ -6,6 +6,7 @@ import { AnimatedNumber } from "../components/AnimatedNumber";
 import { DataTable, type ColumnDef } from "../components/DataTable";
 import { getConsoleThemeColors, PlotlyChart } from "../components/PlotlyChart";
 import { SparklineSvg } from "../components/SparklineSvg";
+import { InstitutionMark } from "../components/InstitutionMark";
 import { formatBenchmarkName, formatDateRange, formatSeriesLabel } from "../lib/formatters";
 import type { AppPayload, FrequencyType, QualityRow, RiskAppetite, ThemeMode } from "../types";
 
@@ -94,7 +95,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
   const qualityCols: ColumnDef<QualityRow & Record<string, unknown>>[] = useMemo(
     () => [
       { key: "Ticker", label: "Symbol" },
-      { key: "Company", label: "Institution" },
+      { key: "Company", label: "Institution", render: (r) => <span className="institution-cell"><InstitutionMark ticker={String(r.Ticker)} name={String(r.Company)} size="sm" /><span>{String(r.Company)}</span></span> },
       {
         key: "sparkline",
         label: "Price Trend",
@@ -156,6 +157,20 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
 
   return (
     <div>
+      <section className="editorial-hero" aria-label="Research overview">
+        <div className="editorial-hero-image" aria-hidden="true" />
+        <div className="editorial-hero-content">
+          <div className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT QUANTITATIVE RESEARCH · INDIA</div>
+          <h2>Clarity in every<br /><em>market movement.</em></h2>
+          <p>Banking performance, portfolio intelligence and risk research — brought together in one analytical workspace.</p>
+          <div className="hero-meta"><span>{home.valid_tickers.length} INSTITUTIONS TRACKED</span><i /> <span>{config.frequency.toUpperCase()} MARKET SERIES</span><i /> <span>{home.common_obs.toLocaleString()} OBSERVATIONS</span></div>
+        </div>
+        <div className="hero-watermark">CR<span>.</span></div>
+      </section>
+      <section className="institution-ribbon" aria-label="Institutions in the current universe">
+        <span className="ribbon-label">COVERED INSTITUTIONS</span>
+        <div className="ribbon-logos">{home.quality_rows.slice(0, 8).map((row) => <div className="ribbon-logo" key={row.Ticker}><InstitutionMark ticker={row.Ticker} name={row.Company} /><span>{row.Company}</span></div>)}</div>
+      </section>
       <div className="page-head">
         <div className="page-head-copy">
           <h1>Market Universe and Cumulative Performance</h1>

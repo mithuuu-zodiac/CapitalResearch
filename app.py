@@ -87,6 +87,12 @@ def _ensure_state() -> None:
         st.session_state["last_req_id"] = None
     if "ui_active_page" not in st.session_state:
         st.session_state["ui_active_page"] = "Home"
+    if "payload_cache_key" not in st.session_state:
+        st.session_state["payload_cache_key"] = None
+    if "payload_cache" not in st.session_state:
+        st.session_state["payload_cache"] = None
+    if "payload_cache_version" not in st.session_state:
+        st.session_state["payload_cache_version"] = 0
 
 
 def _handle_event(event: Any) -> bool:
@@ -160,11 +166,13 @@ def _handle_event(event: Any) -> bool:
         label = str(data.get("label", "")).strip() or f"{cfg.risk_appetite} {cfg.horizon_years}Y"
         rid = save_analysis(label, cfg.to_dict(), dec_bundle["summary_table"], dec_bundle["decisions"])
         st.session_state["loaded_snapshot_id"] = rid
+        st.session_state["payload_cache_version"] += 1
         st.session_state["ui_active_page"] = "Reports"
         return True
 
     elif action == "inspect_snapshot":
         st.session_state["loaded_snapshot_id"] = int(data.get("id", 0))
+        st.session_state["payload_cache_version"] += 1
         st.session_state["ui_active_page"] = "Reports"
         return True
 
@@ -174,6 +182,7 @@ def _handle_event(event: Any) -> bool:
             delete_analysis(rid)
             if st.session_state.get("loaded_snapshot_id") == rid:
                 st.session_state["loaded_snapshot_id"] = None
+            st.session_state["payload_cache_version"] += 1
         st.session_state["ui_active_page"] = "Reports"
         return True
 
@@ -185,15 +194,32 @@ def main() -> None:
     _inject_host_chrome()
 
     cfg, fetch, cleaned = get_active_data()
-    payload = build_full_payload(
-        cfg=cfg,
-        fetch=fetch,
-        cleaned=cleaned,
-        params=st.session_state["module_params"],
-        reports_cache=st.session_state.get("reports_cache"),
-        loaded_snapshot_id=st.session_state.get("loaded_snapshot_id"),
-        active_page=st.session_state.get("ui_active_page", "Home"),
+    # The full analytics payload is expensive (optimisation, backtests and
+    # econometric fits). Keep it in this user's session and rebuild only when
+    # data, analysis parameters, report exports or saved snapshots change.
+    reports_cache = st.session_state.get("reports_cache")
+    cache_key = (
+        cfg.hash_key(),
+        fetch.fetched_at.isoformat(),
+        repr(st.session_state["module_params"]),
+        reports_cache.get("ts") if reports_cache else None,
+        st.session_state.get("loaded_snapshot_id"),
+        st.session_state.get("payload_cache_version", 0),
     )
+    if st.session_state.get("payload_cache_key") != cache_key or st.session_state.get("payload_cache") is None:
+        st.session_state["payload_cache"] = build_full_payload(
+            cfg=cfg,
+            fetch=fetch,
+            cleaned=cleaned,
+            params=st.session_state["module_params"],
+            reports_cache=reports_cache,
+            loaded_snapshot_id=st.session_state.get("loaded_snapshot_id"),
+            active_page=st.session_state.get("ui_active_page", "Home"),
+        )
+        st.session_state["payload_cache_key"] = cache_key
+
+    payload = dict(st.session_state["payload_cache"])
+    payload["active_page"] = st.session_state.get("ui_active_page", "Home")
 
     event = _banking_terminal(payload=payload, key="terminal_host", default=None)
     if _handle_event(event):

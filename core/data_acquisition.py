@@ -7,7 +7,6 @@ import pickle
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 
@@ -79,31 +78,18 @@ def _parse_single_download(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
 
 
 def _resolve_ticker_metadata(ticker: str) -> TickerMeta:
-    """Fetch company metadata defensively; never fail if Yahoo .info is rate-limited."""
+    """Resolve metadata without extra Yahoo .info calls.
+
+    Historical prices are fetched in one batched request. Calling yfinance
+    .info once per ticker adds several serial network round-trips and is not
+    required for the analytics. Prefer known preset labels and deterministic
+    exchange/currency fallbacks; unknown custom tickers display their symbol.
+    """
     fallback_name = PRESET_INDIAN_BANKS.get(ticker) or BENCHMARK_PRESETS.get(ticker) or ticker
-    try:
-        import yfinance as yf
-    except ImportError:
-        default_ccy = "INR" if ticker.endswith((".NS", ".BO")) or ticker in ("^NSEBANK", "^NSEI", "^BSESN") else "USD"
-        return TickerMeta(ticker=ticker, name=fallback_name, currency=default_ccy)
     default_ccy = "INR" if ticker.endswith((".NS", ".BO")) or ticker in ("^NSEBANK", "^NSEI", "^BSESN") else "USD"
-    try:
-        tk = yf.Ticker(ticker)
-        info: dict[str, Any] = {}
-        try:
-            info = tk.get_info() or {}
-        except Exception:
-            try:
-                info = tk.info or {}
-            except Exception:
-                info = {}
-        name = str(info.get("shortName") or info.get("longName") or fallback_name).strip()
-        currency = str(info.get("currency") or default_ccy).strip()
-        exchange = str(info.get("exchange") or info.get("fullExchangeName") or "Yahoo Finance").strip()
-        sector = str(info.get("sector") or ("Index" if ticker.startswith("^") else "Equities")).strip()
-        return TickerMeta(ticker=ticker, name=name, currency=currency, exchange=exchange, sector=sector)
-    except Exception:
-        return TickerMeta(ticker=ticker, name=fallback_name, currency=default_ccy)
+    exchange = "NSE" if ticker.endswith(".NS") else ("BSE" if ticker.endswith(".BO") else ("Index" if ticker.startswith("^") else "Yahoo Finance"))
+    sector = "Index" if ticker.startswith("^") else "Financial Services" if ticker in PRESET_INDIAN_BANKS else "Equities"
+    return TickerMeta(ticker=ticker, name=fallback_name, currency=default_ccy, exchange=exchange, sector=sector)
 
 
 def _cache_path(key: str) -> Path:
