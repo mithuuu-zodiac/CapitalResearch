@@ -75,3 +75,57 @@
   --color-bad: oklch(48% 0.17 25);
   --color-bad-soft: oklch(93% 0.04 25);
 }
+
+
+/* Research-terminal visual system refresh: restrained navy / paper, high-contrast data. */
+:root,
+[data-theme="dark"] {
+  --color-paper: #0d1723;
+  --color-paper-2: #132131;
+  --color-paper-3: #1a2b3d;
+  --color-ink: #e8eef4;
+  --color-ink-2: #c0ccd7;
+  --color-muted: #91a2b3;
+  --color-rule: #2a3b4d;
+  --color-rule-2: #40566b;
+  --color-accent: #d5a45f;
+  --color-accent-ink: #17202a;
+  --color-accent-soft: #352b20;
+  --color-focus: #e2b56f;
+  --color-cool: #70bdc8;
+  --color-cool-soft: #183640;
+  --color-ok: #72c5a0;
+  --color-ok-soft: #19392f;
+  --color-bad: #e18b86;
+  --color-bad-soft: #402827;
+  --radius-card: 8px;
+  --radius-pill: 5px;
+  --radius-chip: 4px;
+  --shadow-card: none;
+  --tracking-display: -0.025em;
+  --display-weight: 600;
+}
+
+[data-theme="light"] {
+  --color-paper: #f3f5f7;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #edf1f4;
+  --color-ink: #172635;
+  --color-ink-2: #405365;
+  --color-muted: #687b8d;
+  --color-rule: #d8e0e7;
+  --color-rule-2: #b9c7d3;
+  --color-accent: #98652b;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #f3e9dc;
+  --color-focus: #98652b;
+  --color-cool: #287f91;
+  --color-cool-soft: #e3f0f2;
+  --color-ok: #28734f;
+  --color-ok-soft: #e6f2eb;
+  --color-bad: #a33e3a;
+  --color-bad-soft: #f7e9e8;
+  --radius-card: 8px;
+  --radius-pill: 5px;
+  --radius-chip: 4px;
+}
