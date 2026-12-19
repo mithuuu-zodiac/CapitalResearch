@@ -43,6 +43,14 @@ Depending on the selected data and installed optional dependencies, the applicat
 
 Model availability depends on sample size, data frequency, stationarity properties and successful estimation. A failed or unavailable model should be treated as unavailable evidence, not as a zero effect. Check diagnostics and sample coverage before comparing results.
 
+## Interface and performance
+
+The interface uses a restrained editorial research-studio visual system: warm paper surfaces, evergreen accents, brass details, compact data typography and reduced decorative chrome. The light theme is the default; a dark theme remains available.
+
+Plotly is loaded on demand when a chart is first mounted rather than being included in the initial JavaScript bundle. Market-data metadata uses local preset labels and deterministic fallbacks instead of making a separate Yahoo `.info` request for every ticker. The Streamlit session also retains the assembled analytics payload across navigation reruns; it is rebuilt when the selected universe, data snapshot, analytical parameters or report/snapshot state changes.
+
+Yahoo Finance remains an external provider, so first-time downloads and forced refreshes are still subject to network latency, rate limits and provider availability. Cached results are reused where possible; a forced refresh intentionally requests new market data.
+
 ## Technology
 
 - **Host:** Streamlit
