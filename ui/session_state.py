@@ -20,6 +20,7 @@ def cached_fetch_and_clean(
     end_iso: str,
     frequency: str,
     force_refresh: bool = False,
+    cache_version: int = 0,
 ) -> tuple[FetchResult, CleanedDataset]:
     """Cached market fetch + audit so switching pages never re-hits Yahoo Finance unnecessarily."""
     fetch = fetch_market_data(
@@ -61,9 +62,11 @@ def refresh_active_dataset(force_network: bool = False) -> None:
     """Fetch & clean dataset for the active AnalysisConfig and store in session_state."""
     cfg: AnalysisConfig = st.session_state["config"]
     if force_network:
-        # Invalidate the Streamlit entry, then fetch once and repopulate both
-        # Streamlit's cache and the provider cache with the fresh response.
-        cached_fetch_and_clean.clear()
+        # Use a new cache namespace for this session without clearing the
+        # shared cache entries used by other Streamlit users.
+        st.session_state["market_data_cache_version"] = int(
+            st.session_state.get("market_data_cache_version", 0)
+        ) + 1
 
     fetch, cleaned = cached_fetch_and_clean(
         tuple(cfg.tickers),
@@ -72,6 +75,7 @@ def refresh_active_dataset(force_network: bool = False) -> None:
         cfg.end_date.isoformat(),
         cfg.frequency,
         force_network,
+        int(st.session_state.get("market_data_cache_version", 0)),
     )
     st.session_state["fetch_bundle"] = {"fetch": fetch, "cleaned": cleaned}
     # Invalidate downstream decision cache when data changes
