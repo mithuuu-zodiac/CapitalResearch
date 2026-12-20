@@ -61,10 +61,10 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
     setCustomInput("");
   };
 
-  const handleFetch = () => {
+  const handleFetch = (forceRefresh = false) => {
     if (tickers.length === 0) return;
     const effectiveBench = benchmark === "__custom__" ? customBenchmark.trim().toUpperCase() || "^NSEBANK" : benchmark;
-    onAction("fetch_data", {
+    onAction(forceRefresh ? "force_refresh_data" : "fetch_data", {
       tickers,
       start_date: startDate,
       end_date: endDate,
@@ -202,10 +202,10 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
               type="button"
               className="btn btn--primary"
               disabled={isBusy || tickers.length === 0}
-              onClick={handleFetch}
+              onClick={() => handleFetch(true)}
             >
               <RefreshCw size={15} />
-              <span>{isBusy ? "Updating..." : "Refresh Data"}</span>
+              <span>{isBusy ? "Refreshing..." : "Force Refresh"}</span>
             </button>
           )}
         </div>
