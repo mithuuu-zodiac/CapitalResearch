@@ -12,13 +12,14 @@ from core.data_cleaning import CleanedDataset, clean_and_audit_data
 from core.decision_engine import evaluate_investments
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=3600, max_entries=32, show_spinner=False)
 def cached_fetch_and_clean(
     tickers_tuple: tuple[str, ...],
     benchmark: str,
     start_iso: str,
     end_iso: str,
     frequency: str,
+    force_refresh: bool = False,
 ) -> tuple[FetchResult, CleanedDataset]:
     """Cached market fetch + audit so switching pages never re-hits Yahoo Finance unnecessarily."""
     fetch = fetch_market_data(
@@ -28,6 +29,7 @@ def cached_fetch_and_clean(
         end_date=date.fromisoformat(end_iso),
         frequency=frequency,  # type: ignore[arg-type]
         use_cache=True,
+        force_refresh=force_refresh,
     )
     cleaned = clean_and_audit_data(fetch, frequency=frequency)  # type: ignore[arg-type]
     return fetch, cleaned
@@ -59,24 +61,18 @@ def refresh_active_dataset(force_network: bool = False) -> None:
     """Fetch & clean dataset for the active AnalysisConfig and store in session_state."""
     cfg: AnalysisConfig = st.session_state["config"]
     if force_network:
+        # Invalidate the Streamlit entry, then fetch once and repopulate both
+        # Streamlit's cache and the provider cache with the fresh response.
         cached_fetch_and_clean.clear()
-        fetch = fetch_market_data(
-            tickers=cfg.tickers,
-            benchmark=cfg.benchmark_ticker,
-            start_date=cfg.start_date,
-            end_date=cfg.end_date,
-            frequency=cfg.frequency,
-            use_cache=False,
-        )
-        cleaned = clean_and_audit_data(fetch, frequency=cfg.frequency)
-    else:
-        fetch, cleaned = cached_fetch_and_clean(
-            tuple(cfg.tickers),
-            cfg.benchmark_ticker,
-            cfg.start_date.isoformat(),
-            cfg.end_date.isoformat(),
-            cfg.frequency,
-        )
+
+    fetch, cleaned = cached_fetch_and_clean(
+        tuple(cfg.tickers),
+        cfg.benchmark_ticker,
+        cfg.start_date.isoformat(),
+        cfg.end_date.isoformat(),
+        cfg.frequency,
+        force_network,
+    )
     st.session_state["fetch_bundle"] = {"fetch": fetch, "cleaned": cleaned}
     # Invalidate downstream decision cache when data changes
     st.session_state.pop("decision_cache_key", None)
