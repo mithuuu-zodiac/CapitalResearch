@@ -107,7 +107,7 @@ def _handle_event(event: Any) -> bool:
     action = str(event["action"])
     data = event.get("payload") or {}
 
-    if action == "fetch_data":
+    if action in ("fetch_data", "force_refresh_data"):
         tickers = [str(t).strip().upper() for t in data.get("tickers", []) if str(t).strip()]
         if tickers:
             st.session_state["config"] = AnalysisConfig(
@@ -121,7 +121,7 @@ def _handle_event(event: Any) -> bool:
                 investment_amount=float(data.get("investment_amount", 1_000_000.0)),
                 risk_free_rate=float(data.get("risk_free_rate", 0.065)),
             )
-            refresh_active_dataset(force_network=True)
+            refresh_active_dataset(force_network=(action == "force_refresh_data"))
             st.session_state["reports_cache"] = None
             st.session_state["ui_active_page"] = "Home"
             return True
