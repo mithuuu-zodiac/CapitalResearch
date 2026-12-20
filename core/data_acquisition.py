@@ -122,6 +122,7 @@ def fetch_market_data(
     frequency: FrequencyType = "Daily",
     use_cache: bool = True,
     cache_ttl_seconds: int = DEFAULT_CACHE_TTL_SECONDS,
+    force_refresh: bool = False,
 ) -> FetchResult:
     """
     Download historical OHLCV market data from Yahoo Finance.
@@ -148,7 +149,7 @@ def fetch_market_data(
     cache_key = _make_cache_key(clean_tickers, bench, start_date, end_date, frequency)
     cpath = _cache_path(cache_key)
 
-    if use_cache and cpath.exists():
+    if use_cache and not force_refresh and cpath.exists():
         age = datetime.now().timestamp() - cpath.stat().st_mtime
         if age <= cache_ttl_seconds:
             try:
