@@ -417,7 +417,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
                 type="button"
                 className="btn btn--primary"
                 disabled={isBusy || tickers.length === 0}
-                onClick={handleFetch}
+                onClick={() => handleFetch()}
               >
                 <RefreshCw size={15} />
                 <span>{isBusy ? "Fetching Market Data..." : "Apply & Fetch Data"}</span>
