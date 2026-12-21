@@ -75,7 +75,3 @@ Check the selected tickers, returned date range, price field, frequency, benchma
 CapitalResearch is an educational and analytical research tool, not a source of personalised investment advice. Backtests and model outputs depend on sample selection, parameter choices, data quality and execution assumptions. Historical performance does not guarantee future results. Review model assumptions and diagnostics before drawing conclusions.
 
 ---
-
-```
-
-Use the `pk_` publishable key from the Logo.dev dashboard. Do **not** put the `sk_` secret key in this setting: Logo.dev's image CDN is designed for publishable keys, which are safe to use in browser image URLs. If the key is not configured or a logo is unavailable, the dashboard displays a bank monogram instead.
