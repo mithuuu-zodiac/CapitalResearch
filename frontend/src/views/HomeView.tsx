@@ -525,7 +525,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
             <div className="credits-member-grid">
               {[
                 ["Kajal Keshwala", "kajal.devsibhaikeshwala541@nmims.in"], ["Kapindhra Vennam", "kapindhra.vennam536@nmims.in"], ["Mithun M P", "mithun.mp087@nmims.in"],
-                ["Ramya Subramanyam", "ramya.subramanyam369@nmims.in"], ["Shweta Gupta", "shweta.gupta576@nmims.in"],
+                ["Ramya Subramanyam", "ramya.subramanyam369@nmims.in"], ["Shweta Gupta", "shweta.gupta575@nmims.in"],
                 ["Smriti Anchan", "smriti.anchan217@nmims.in"],
               ].map(([name, email], index) => (
                 <div className="credits-member" key={email}>
