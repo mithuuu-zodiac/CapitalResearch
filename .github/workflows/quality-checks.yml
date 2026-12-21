@@ -55,14 +55,31 @@ jobs:
         if: github.event_name == 'push'
         shell: bash
         run: |
-          git add frontend/dist
-          if git diff --cached --quiet; then
-            echo "Frontend bundle is already up to date."
-            exit 0
-          fi
-          # Attribute generated frontend bundle commits to the person whose
-          # source commit triggered this build, not the GitHub Actions bot.
-          git config user.name "$(git log -1 --format=%an)"
-          git config user.email "$(git log -1 --format=%ae)"
-          git commit -m "Build updated Streamlit frontend bundle"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # A person may push to the branch while this build is running.
+          # If that happens, refresh the checkout, rebuild against the new HEAD,
+          # and retry instead of failing with a non-fast-forward push.
+          for attempt in 1 2 3; do
+            git add frontend/dist
+            if git diff --cached --quiet; then
+              echo "Frontend bundle is already up to date."
+              exit 0
+            fi
+
+            git config user.name "$(git log -1 --format=%an)"
+            git config user.email "$(git log -1 --format=%ae)"
+            git commit -m "Build updated Streamlit frontend bundle"
+
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "Push failed after 3 attempts."
+              exit 1
+            fi
+
+            echo "Branch moved during push; rebuilding on latest remote HEAD (attempt $((attempt + 1)))."
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            npm run build --prefix frontend
+          done
