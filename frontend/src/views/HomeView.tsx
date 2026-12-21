@@ -114,7 +114,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
       { key: "Avg Volume", label: "Avg Volume", numeric: true },
       { key: "Latest Volume", label: "Latest Volume", numeric: true },
     ],
-    []
+    [payload.logo_dev_publishable_key],
   );
 
   const chartTraces: Data[] = useMemo(() => {
