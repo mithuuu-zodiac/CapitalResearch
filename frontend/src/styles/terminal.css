@@ -1170,3 +1170,9 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
     width: 176px;
   }
 }
+
+
+/* Transparent header logo: blend into the application chrome. */
+.brand-lockup { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.brand-lockup .brand-image { display:block; width:210px; height:auto; max-width:100%; object-fit:contain; border-radius:0; background:transparent; }
+@media (max-width:760px) { .brand-lockup .brand-image { width:176px; } }
