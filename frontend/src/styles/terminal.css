@@ -1150,3 +1150,23 @@ a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* CapitalResearch official header artwork */
+.brand-lockup .brand-image {
+  display: block;
+  width: 210px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.brand-lockup--compact .brand-image {
+  width: 210px;
+}
+@media (max-width: 760px) {
+  .brand-lockup .brand-image,
+  .brand-lockup--compact .brand-image {
+    width: 176px;
+  }
+}
