@@ -10,3 +10,4 @@ openpyxl>=3.1
 xlsxwriter>=3.2
 reportlab>=4.2
 matplotlib>=3.9
+arch>=7.0,<9
