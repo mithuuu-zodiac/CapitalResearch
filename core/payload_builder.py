@@ -132,6 +132,14 @@ def build_full_payload(
             t = str(row["Ticker"])
             sp = _downsample_sparkline(prices[t]) if t in prices.columns else []
             row_c = _clean_json(row)
+            asset_returns = rets[t].dropna() if t in rets.columns else pd.Series(dtype=float)
+            asset_prices = prices[t].dropna() if t in prices.columns else pd.Series(dtype=float)
+            row_c["Ann. Volatility (%)"] = (
+                _clean_json(float(asset_returns.std(ddof=1) * np.sqrt(ppy) * 100.0))
+                if len(asset_returns) > 1 else None
+            )
+            drawdown = (asset_prices / asset_prices.cummax() - 1.0) * 100.0
+            row_c["Max Drawdown (%)"] = _clean_json(float(drawdown.min())) if not drawdown.empty else None
             row_c["sparkline"] = sp
             quality_rows.append(row_c)
 
