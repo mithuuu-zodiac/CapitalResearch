@@ -1,14 +1,16 @@
-interface BrandLogoProps { compact?: boolean; }
+interface BrandLogoProps {
+  compact?: boolean;
+}
 
-export function BrandLogo() {
+export function BrandLogo({ compact = false }: BrandLogoProps) {
   return (
-    <div className="brand-lockup" aria-label="CapitalResearch">
+    <div className={`brand-lockup ${compact ? "brand-lockup--compact" : ""}`} aria-label="CapitalResearch">
       <img
         className="brand-image"
         src="/capitalresearch-logo.svg"
         alt="CapitalResearch — Financial Intelligence & Analytics"
-        width="220"
-        height="60"
+        width={compact ? 210 : 260}
+        height={compact ? 58 : 71}
       />
     </div>
   );
