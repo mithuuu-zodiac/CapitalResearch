@@ -60,7 +60,9 @@ jobs:
             echo "Frontend bundle is already up to date."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Attribute generated frontend bundle commits to the person whose
+          # source commit triggered this build, not the GitHub Actions bot.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
           git commit -m "Build updated Streamlit frontend bundle"
           git push origin "HEAD:${GITHUB_REF_NAME}"
