@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300">
+<defs>
+ <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef7f5"/></linearGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c59"/><stop offset=".55" stop-color="#087f78"/><stop offset="1" stop-color="#18a99a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d68b"/><stop offset="1" stop-color="#bd8127"/></linearGradient>
+</defs>
+<rect width="1100" height="300" rx="30" fill="url(#canvas)"/>
+<rect x="2" y="2" width="1096" height="296" rx="28" fill="none" stroke="#d9e8e3" stroke-width="2"/>
+<g transform="translate(48 32)">
+ <path d="M184 23A111 111 0 1 0 184 205" fill="none" stroke="url(#teal)" stroke-width="30" stroke-linecap="round"/>
+ <path d="M18 176Q102 220 210 75" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+ <rect x="58" y="127" width="23" height="60" rx="4" fill="#0b8d83"/>
+ <rect x="94" y="99" width="23" height="88" rx="4" fill="#0b8d83"/>
+ <rect x="130" y="65" width="23" height="122" rx="4" fill="#12a99a"/>
+ <path d="M60 116L101 91L137 65L178 34" fill="none" stroke="#c38c32" stroke-width="6" stroke-linecap="round"/>
+ <path d="M164 34L184 27L179 48" fill="none" stroke="#c38c32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="101" cy="91" r="5" fill="#f0c66c"/><circle cx="137" cy="65" r="5" fill="#f0c66c"/>
+</g>
+<path d="M315 48V252" stroke="#c89539" stroke-width="2.5"/>
+<text x="365" y="159" font-family="Georgia,serif" font-size="88" font-weight="500" fill="#102b49">Capital<tspan fill="#087f78">Research</tspan></text>
+<path d="M368 184H1018" stroke="#d7e5df" stroke-width="2"/>
+<text x="371" y="224" font-family="Arial,sans-serif" font-size="23" letter-spacing="5.2" fill="#526d78">FINANCIAL INTELLIGENCE &amp; ANALYTICS</text>
+<circle cx="1018" cy="221" r="5" fill="#c89539"/>
+</svg>
