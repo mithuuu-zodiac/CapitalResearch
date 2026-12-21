@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="410" viewBox="0 0 1470 410"><image width="1470" height="410" href="data:image/png;base64,__BASE64__"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
+<rect width="900" height="220" rx="22" fill="#fff" stroke="#e4e7eb" stroke-width="2"/>
+<g transform="translate(170 24)">
+ <path d="M34 10H100Q111 10 111 22V92Q111 113 91 126L67 143L43 126Q23 113 23 92V22Q23 10 34 10Z" fill="#252525"/>
+ <path d="M76 10H100Q111 10 111 22V92Q111 108 100 119L76 102Z" fill="#353535"/>
+ <path d="M76 77L111 77V92Q111 108 100 119L76 102Z" fill="#a52222"/>
+ <path d="M23 87H76V98H25Z M28 103H80V114H34Z M38 119H89V130H47Z" fill="#fff" stroke="#252525" stroke-width="2"/>
+ <path d="M20 113Q28 151 67 164Q106 151 114 113" fill="none" stroke="#252525" stroke-width="3"/>
+ <path d="M25 119l-8 5 13 3m-6 4-7 7 15-1m67-18 8 5-13 3m6 4 7 7-15-1" fill="none" stroke="#252525" stroke-width="2" stroke-linecap="round"/>
+ <text x="67" y="176" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#333">SVKM'S</text>
+ <text x="67" y="202" font-family="Georgia,serif" font-size="27" text-anchor="middle" fill="#171717">NMIMS</text>
+ <text x="67" y="214" font-family="Georgia,serif" font-size="7" text-anchor="middle" fill="#555">DEEMED TO BE UNIVERSITY</text>
+</g>
+<path d="M340 35V185" stroke="#222" stroke-width="3"/>
+<text x="382" y="126" font-family="Arial,sans-serif" font-size="58" letter-spacing="2" fill="#171717">BENGALURU</text>
+</svg>
