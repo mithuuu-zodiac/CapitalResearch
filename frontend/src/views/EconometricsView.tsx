@@ -448,16 +448,26 @@ export function EconometricsView({ payload, theme, isBusy, onAction }: Econometr
 
       {subTab === "GARCH(1,1) Cross-Asset" && (
         <div>
-          <DataTable rows={econometrics.garch_table} />
-          <div className="panel">
-            <PlotlyChart
-              data={garchPanelTraces}
-              theme={theme}
-              title="Annualised GARCH(1,1) Conditional Volatility (%)"
-              yTitle="Volatility (%)"
-              height={400}
-            />
-          </div>
+          {econometrics.garch_table.length > 0 && <DataTable rows={econometrics.garch_table} />}
+          {garchPanelTraces.length > 0 ? (
+            <div className="panel">
+              <PlotlyChart
+                data={garchPanelTraces}
+                theme={theme}
+                title="Annualised GARCH(1,1) Conditional Volatility (%)"
+                yTitle="Volatility (%)"
+                height={400}
+              />
+            </div>
+          ) : (
+            <div className="panel">
+              <h3>GARCH(1,1) estimates are unavailable</h3>
+              <p style={{ marginTop: "var(--space-xs)" }}>
+                The model needs the Python 'arch' package and at least 50 valid return observations per asset.
+                Confirm the dependency has been installed by Streamlit Cloud, then restart or redeploy the app.
+              </p>
+            </div>
+          )}
         </div>
       )}
 
