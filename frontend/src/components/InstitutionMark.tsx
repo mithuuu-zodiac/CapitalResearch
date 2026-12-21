@@ -22,7 +22,7 @@ interface InstitutionMarkProps {
 }
 
 export function InstitutionMark({ ticker, name, size = "md", logoToken = "" }: InstitutionMarkProps) {
-  const key = ticker.toUpperCase().replace(/\\.NS$|\\.BO$/g, "").replace(/[^A-Z0-9]/g, "");
+  const key = ticker.toUpperCase().replace(/\.NS$|\.BO$/g, "").replace(/[^A-Z0-9]/g, "");
   const bank = BANKS[key];
   const [failed, setFailed] = useState(false);
   const logoLookup = bank?.domain
