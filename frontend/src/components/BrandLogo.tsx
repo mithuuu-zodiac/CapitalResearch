@@ -9,8 +9,8 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
         className="brand-image"
         src="./capitalresearch-logo.svg"
         alt="CapitalResearch — Financial Intelligence & Analytics"
-        width={compact ? 210 : 260}
-        height={compact ? 58 : 71}
+        width={compact ? 250 : 290}
+        height={compact ? 68 : 79}
       />
     </div>
   );
