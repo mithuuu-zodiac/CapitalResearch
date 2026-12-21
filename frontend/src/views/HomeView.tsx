@@ -524,9 +524,9 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
             <div className="credits-subhead"><Users size={16} /><span>Team members</span></div>
             <div className="credits-member-grid">
               {[
-                ["X", "x@example.com"], ["V", "v@example.com"], ["A", "a@example.com"],
-                ["Team member 4", "member4@example.com"], ["Team member 5", "member5@example.com"],
-                ["Team member 6", "member6@example.com"],
+                ["Kajal Keshwala", "kajal.devsibhaikeshwala541@nmims.in"], ["Kapindhra Vennam", "kapindhra.vennam536@nmims.in"], ["Mithun M P", "mithun.mp087@nmims.in"],
+                ["Ramya Subramanyam", "ramya.subramanyam369@nmims.in"], ["Shweta Gupta", "shweta.gupta576@nmims.in"],
+                ["Smriti Anchan", "smriti.anchan217@nmims.in"],
               ].map(([name, email], index) => (
                 <div className="credits-member" key={email}>
                   <span className="credits-avatar">{index + 1}</span>
@@ -545,7 +545,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
               <div><dt>Institution</dt><dd>SVKM’s Narsee Monjee Institute of Management Studies (NMIMS)</dd></div>
               <div><dt>Campus</dt><dd>Bengaluru</dd></div>
               <div><dt>Faculty mentor</dt><dd>Dr. Neha Chhabra Roy</dd></div>
-              <div><dt>Project</dt><dd>CapitalResearch – Financial Analytics Platform</dd></div>
+              <div><dt>Project</dt><dd>CapitalResearch - Financial Analytics Platform</dd></div>
             </dl>
           </aside>
         </div>
