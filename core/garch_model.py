@@ -31,8 +31,23 @@ def fit_garch11(
             from arch import arch_model
         except ImportError as exc:
             return {"status": "unavailable", "reason": "Optional GARCH extension requires the 'arch' package. Install it with `pip install arch`."}
-        model = arch_model(r_pct, mean="Constant", vol="GARCH", p=1, q=1, dist=dist)
+        # Rescaling improves numerical stability for return series with small variance.
+        model = arch_model(r_pct, mean="Constant", vol="GARCH", p=1, q=1, dist=dist, rescale=True)
         res = model.fit(disp="off", show_warning=False)
+
+        # A boundary estimate (alpha + beta ~= 1) is effectively an IGARCH fit,
+        # not a finite-variance stationary GARCH(1,1). Retry without a mean term,
+        # which can be weakly identified for daily equity returns.
+        params = res.params
+        alpha1 = float(params.get("alpha[1]", 0.0))
+        beta1 = float(params.get("beta[1]", 0.0))
+        if (alpha1 + beta1) >= 0.999 or getattr(res, "convergence_flag", 0) != 0:
+            retry_model = arch_model(r_pct, mean="Zero", vol="GARCH", p=1, q=1, dist=dist, rescale=True)
+            retry_res = retry_model.fit(disp="off", show_warning=False)
+            retry_params = retry_res.params
+            retry_persistence = float(retry_params.get("alpha[1]", 0.0)) + float(retry_params.get("beta[1]", 0.0))
+            if getattr(retry_res, "convergence_flag", 0) == 0 and retry_persistence < 0.999:
+                res = retry_res
     except Exception as exc:
         return {"status": "error", "reason": f"GARCH(1,1) estimation failed: {exc}"}
 
@@ -42,6 +57,15 @@ def fit_garch11(
     alpha1 = float(params.get("alpha[1]", 0.0))
     beta1 = float(params.get("beta[1]", 0.0))
     persistence = alpha1 + beta1
+    if not np.isfinite(persistence) or persistence >= 0.999 or omega <= 0 or getattr(res, "convergence_flag", 0) != 0:
+        return {
+            "status": "unstable_fit",
+            "reason": (
+                "The GARCH optimizer returned a non-stationary or non-converged estimate "
+                f"(alpha + beta = {persistence:.4f}). A reliable finite-variance forecast is unavailable. "
+                "Try another error distribution or a longer return history."
+            ),
+        }
 
     # Conditional volatility in decimal return units -> annualised (%)
     cond_vol_periodic = res.conditional_volatility / 100.0
