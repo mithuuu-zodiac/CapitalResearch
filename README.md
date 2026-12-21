@@ -3,6 +3,7 @@
 <img src="assets/capitalresearch-logo.svg" alt="CapitalResearch — Financial Intelligence & Analytics" width="820" />
 
 
+
 **An end-to-end financial analytics platform for portfolio optimisation, systematic trading, volatility modelling and financial econometrics.**
 
 </div>
