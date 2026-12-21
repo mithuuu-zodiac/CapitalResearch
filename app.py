@@ -14,7 +14,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Banking & Investment Analytics",
+    page_title="CapitalResearch | Financial Intelligence & Analytics",
+    page_icon="assets/capitalresearch-favicon.svg",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
