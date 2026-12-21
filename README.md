@@ -2,13 +2,6 @@
 
 <img src="assets/capitalresearch-logo.svg" alt="CapitalResearch — Financial Intelligence & Analytics" width="820" />
 
-<br/>
-
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![React](https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square&logo=react&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-C6A15B?style=flat-square)
-![Stars](https://img.shields.io/github/stars/mithuuu-zodiac/financial-analytics-assignment?style=flat-square)
 
 **An end-to-end financial analytics platform for portfolio optimisation, systematic trading, volatility modelling and financial econometrics.**
 
@@ -71,23 +64,6 @@ Market prices and benchmark series are retrieved through **Yahoo Finance**, wher
 
 Check the selected tickers, returned date range, price field, frequency, benchmark, missing observations and common sample window before interpreting results. Data retrieval is subject to external provider availability, network latency and rate limits.
 
-## Run locally
-
-```bash
-git clone https://github.com/mithuuu-zodiac/financial-analytics-assignment.git
-cd financial-analytics-assignment
-
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-# macOS / Linux
-source .venv/bin/activate
-
-pip install -r requirements.txt
-streamlit run app.py
-```
 
 ## Research disclaimer
 
