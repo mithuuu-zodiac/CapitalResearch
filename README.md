@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="assets/nmims-bengaluru-logo.svg" alt="NMIMS Bengaluru" width="470" />
+
+<br/>
+
 <img src="assets/capitalresearch-logo.svg" alt="CapitalResearch — Financial Intelligence & Analytics" width="820" />
 
 
