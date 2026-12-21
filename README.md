@@ -76,19 +76,6 @@ CapitalResearch is an educational and analytical research tool, not a source of 
 
 ---
 
-<div align="center">
-
-**CapitalResearch** · Invest thoughtfully. Test systematically. Analyse rigorously.
-
-</div>
-
-
-## Institution logos (Logo.dev)
-
-The dashboard uses [Logo.dev](https://www.logo.dev/) for institution logos. Add your **publishable key** to Streamlit Cloud under **App settings → Secrets**:
-
-```toml
-LOGO_DEV_PUBLISHABLE_KEY = "pk_your_publishable_key"
 ```
 
 Use the `pk_` publishable key from the Logo.dev dashboard. Do **not** put the `sk_` secret key in this setting: Logo.dev's image CDN is designed for publishable keys, which are safe to use in browser image URLs. If the key is not configured or a logo is unavailable, the dashboard displays a bank monogram instead.
