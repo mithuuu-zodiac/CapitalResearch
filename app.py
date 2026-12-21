@@ -221,6 +221,14 @@ def main() -> None:
 
     payload = dict(st.session_state["payload_cache"])
     payload["active_page"] = st.session_state.get("ui_active_page", "Home")
+    # Logo.dev's publishable key is designed for browser image URLs.
+    # Keep the secret key server-side; never pass an sk_ key to the frontend.
+    try:
+        payload["logo_dev_publishable_key"] = str(
+            st.secrets.get("LOGO_DEV_PUBLISHABLE_KEY", "")
+        ).strip()
+    except Exception:
+        payload["logo_dev_publishable_key"] = ""
 
     event = _banking_terminal(payload=payload, key="terminal_host", default=None)
     if _handle_event(event):

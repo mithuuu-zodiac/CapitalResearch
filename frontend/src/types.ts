@@ -22,6 +22,8 @@ export interface QualityRow {
   "Latest Price": number | null;
   "Total Return (%)": number | null;
   "Ann. Return (%)": number | null;
+  "Ann. Volatility (%)": number | null;
+  "Max Drawdown (%)": number | null;
   "Latest Volume": number;
   "Avg Volume": number;
   Observations: number;
@@ -327,6 +329,7 @@ export interface ReportsPayload {
 }
 
 export interface AppPayload {
+  logo_dev_publishable_key?: string;
   active_page: PageName;
   config: ConfigPayload;
   home: HomePayload;
