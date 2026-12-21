@@ -31,7 +31,7 @@ The universe is configurable and is not limited to these four securities.
 
 | Workspace | What it does |
 |---|---|
-| **Overview** | Market coverage, indexed performance, key metrics and data-quality checks |
+| **Overview** | Market coverage, indexed performance, return profile and downside-risk metrics |
 | **Portfolio** | Portfolio construction, efficient frontier, allocation and risk analysis |
 | **Trading** | Rule-based strategy testing, backtesting and performance evaluation |
 | **Econometrics** | Time-series diagnostics, distributed-lag models, VAR/VECM and related analysis |
