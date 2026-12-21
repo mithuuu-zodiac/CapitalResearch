@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nmims-bengaluru-logo.svg" alt="NMIMS Bengaluru" width="470" />
+<img src="assets/nmims-bengaluru-logo.svg.png" alt="NMIMS Bengaluru" width="470" />
 
 <br/>
 
