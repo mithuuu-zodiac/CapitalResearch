@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronDown, Plus, RefreshCw, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Plus, RefreshCw, RotateCcw, SlidersHorizontal, X, Users, GraduationCap, Mail } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Data } from "plotly.js-dist-min";
 import { AnimatedNumber } from "../components/AnimatedNumber";
@@ -150,12 +150,12 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
 
   return (
     <div>
-      <section className="editorial-hero" aria-label="Research overview">
+      <section className="editorial-hero" aria-label="Project overview">
         <div className="editorial-hero-image" aria-hidden="true" />
         <div className="editorial-hero-content">
-          <div className="eyebrow"><span className="eyebrow-dot" /> INDEPENDENT QUANTITATIVE RESEARCH · INDIA</div>
-          <h2>Clarity in every<br /><em>market movement.</em></h2>
-          <p>Banking performance, portfolio intelligence and risk research — brought together in one analytical workspace.</p>
+          <div className="eyebrow"><span className="eyebrow-dot" /> MBA FINANCE PROJECT · INDIA</div>
+          <h2>CapitalResearch<br /><em>Financial Analytics</em></h2>
+          <p>An interactive financial research platform developed to study the performance and risk of four major Indian banks. It brings portfolio optimisation, systematic trading and financial econometrics into one workspace, turning market data into structured analysis.</p>
           <div className="hero-meta"><span>{home.valid_tickers.length} INSTITUTIONS TRACKED</span><i /> <span>{config.frequency.toUpperCase()} MARKET SERIES</span><i /> <span>{home.common_obs.toLocaleString()} OBSERVATIONS</span></div>
         </div>
         <div className="hero-watermark">CR<span>.</span></div>
@@ -509,6 +509,47 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
       <div className="disclosure-box">
         Portfolio Optimisation, Algorithmic Trading, Financial Econometrics, Decision Engine, and Excel/PDF exports all run against this synchronized market dataset.
       </div>
+
+      <section className="project-credits" aria-labelledby="project-credits-title">
+        <div className="credits-heading">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-dot" /> PROJECT CONTRIBUTORS</div>
+            <h2 id="project-credits-title">Project Team &amp; Academic Credits</h2>
+            <p>Developed as part of the MBA programme at NMIMS Bengaluru.</p>
+          </div>
+          <span className="credits-project-tag">CAPITALRESEARCH</span>
+        </div>
+        <div className="credits-layout">
+          <div className="credits-team">
+            <div className="credits-subhead"><Users size={16} /><span>Team members</span></div>
+            <div className="credits-member-grid">
+              {[
+                ["X", "x@example.com"], ["V", "v@example.com"], ["A", "a@example.com"],
+                ["Team member 4", "member4@example.com"], ["Team member 5", "member5@example.com"],
+                ["Team member 6", "member6@example.com"],
+              ].map(([name, email], index) => (
+                <div className="credits-member" key={email}>
+                  <span className="credits-avatar">{index + 1}</span>
+                  <span className="credits-member-copy">
+                    <strong>{name}</strong>
+                    <a href={`mailto:${email}`}><Mail size={12} />{email}</a>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="credits-academic">
+            <div className="credits-subhead"><GraduationCap size={17} /><span>Academic details</span></div>
+            <dl>
+              <div><dt>Programme</dt><dd>MBA</dd></div>
+              <div><dt>Institution</dt><dd>SVKM’s Narsee Monjee Institute of Management Studies (NMIMS)</dd></div>
+              <div><dt>Campus</dt><dd>Bengaluru</dd></div>
+              <div><dt>Faculty mentor</dt><dd>Dr. Neha Chhabra Roy</dd></div>
+              <div><dt>Project</dt><dd>CapitalResearch – Financial Analytics Platform</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
     </div>
   );
 }
