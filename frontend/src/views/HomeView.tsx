@@ -95,7 +95,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
   const qualityCols: ColumnDef<QualityRow & Record<string, unknown>>[] = useMemo(
     () => [
       { key: "Ticker", label: "Symbol" },
-      { key: "Company", label: "Institution", render: (r) => <span className="institution-cell"><InstitutionMark ticker={String(r.Ticker)} name={String(r.Company)} size="sm" /><span>{String(r.Company)}</span></span> },
+      { key: "Company", label: "Institution", render: (r) => <span className="institution-cell"><InstitutionMark ticker={String(r.Ticker)} name={String(r.Company)} size="sm" logoToken={payload.logo_dev_publishable_key} /><span>{String(r.Company)}</span></span> },
       {
         key: "sparkline",
         label: "Price Trend",
@@ -109,17 +109,10 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
       { key: "Latest Price", label: "Last Price", numeric: true, decimals: 2 },
       { key: "Total Return (%)", label: "Total Return", numeric: true, decimals: 2, suffix: "%" },
       { key: "Ann. Return (%)", label: "Ann. Return", numeric: true, decimals: 2, suffix: "%" },
+      { key: "Ann. Volatility (%)", label: "Ann. Volatility", numeric: true, decimals: 2, suffix: "%" },
+      { key: "Max Drawdown (%)", label: "Max Drawdown", numeric: true, decimals: 2, suffix: "%" },
       { key: "Avg Volume", label: "Avg Volume", numeric: true },
-      { key: "Observations", label: "Bars", numeric: true },
-      { key: "Missing (%)", label: "Missing", numeric: true, decimals: 2, suffix: "%" },
-      { key: "Last Updated", label: "Updated" },
-      {
-        key: "Status",
-        label: "Quality",
-        render: (r) => (
-          <span className={`chip ${r.Status === "Sufficient" ? "chip--ok" : "chip--bad"}`}>{String(r.Status)}</span>
-        ),
-      },
+      { key: "Latest Volume", label: "Latest Volume", numeric: true },
     ],
     []
   );
@@ -169,7 +162,7 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
       </section>
       <section className="institution-ribbon" aria-label="Institutions in the current universe">
         <span className="ribbon-label">COVERED INSTITUTIONS</span>
-        <div className="ribbon-logos">{home.quality_rows.slice(0, 8).map((row) => <div className="ribbon-logo" key={row.Ticker}><InstitutionMark ticker={row.Ticker} name={row.Company} /><span>{row.Company}</span></div>)}</div>
+        <div className="ribbon-logos">{home.quality_rows.slice(0, 8).map((row) => <div className="ribbon-logo" key={row.Ticker}><InstitutionMark ticker={row.Ticker} name={row.Company} logoToken={payload.logo_dev_publishable_key} /><span>{row.Company}</span></div>)}</div>
       </section>
       <div className="page-head">
         <div className="page-head-copy">
@@ -503,8 +496,8 @@ export function HomeView({ payload, theme, isBusy, onAction }: HomeViewProps) {
       </div>
 
       <div className="section-header">
-        <h2>Asset Snapshots &amp; Data Quality Audit</h2>
-        <span className="section-caption">Verified OHLCV coverage, missing bars, and cumulative return trends</span>
+        <h2>Asset Performance Snapshot</h2>
+        <span className="section-caption">Return profile, downside risk and trading activity across the selected universe</span>
       </div>
 
       <DataTable
